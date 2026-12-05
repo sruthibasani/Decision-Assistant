@@ -1,0 +1,68 @@
+{
+  "mappings": [
+    {
+      "intent": "PROJECT_OVERVIEW",
+      "keywords": ["project", "overview", "what is decision assistant", "purpose", "problem", "objective", "app", "application", "explain the project", "what does this do"]
+    },
+    {
+      "intent": "ADMIN_MODULE",
+      "keywords": ["admin", "administrator", "admin panel", "admin dashboard", "admin module", "administration", "audit", "activity log"]
+    },
+    {
+      "intent": "USER_MODULE",
+      "keywords": ["user", "user module", "user features", "profile", "account settings", "preferences", "delete account", "notifications"]
+    },
+    {
+      "intent": "AUTHENTICATION",
+      "keywords": ["login", "authentication", "register", "registration", "signup", "password", "forgot password", "reset password", "jwt", "token"]
+    },
+    {
+      "intent": "DECISION_CREATION",
+      "keywords": ["wizard", "creation", "step-by-step", "start new decision", "details", "options", "add option", "category", "importance", "deadline", "autosave"]
+    },
+    {
+      "intent": "WEIGHTED_SCORING",
+      "keywords": ["weight", "score", "scoring", "weighted score", "weighted calculation", "normalize", "calculation", "formula", "rating"]
+    },
+    {
+      "intent": "PROS_CONS",
+      "keywords": ["pro", "con", "pros", "cons", "advantage", "drawback", "strength", "weakness", "disadvantage"]
+    },
+    {
+      "intent": "RISK_ASSESSMENT",
+      "keywords": ["risk", "risk assessment", "probability", "impact", "mitigation", "technical risk", "financial risk", "career risk"]
+    },
+    {
+      "intent": "FINANCIAL_ANALYSIS",
+      "keywords": ["financial", "cost", "monthly cost", "annual cost", "savings", "income", "roi", "break-even", "expense", "maintenance"]
+    },
+    {
+      "intent": "RECOMMENDATION",
+      "keywords": ["recommendation", "recommended", "confidence", "why was", "why is", "top option", "best option", "trade-off", "tradeoff", "analysis"]
+    },
+    {
+      "intent": "WHAT_IF_ANALYSIS",
+      "keywords": ["what if", "scenario", "simulator", "recalculate", "simulate", "change weight", "scenario simulator"]
+    },
+    {
+      "intent": "AI_ASSISTANT",
+      "keywords": ["ai", "assistant", "chatbot", "chat", "groq", "llm", "ai response", "ai chat"]
+    },
+    {
+      "intent": "MOBILE_APP",
+      "keywords": ["mobile", "android", "apk", "aab", "capacitor", "splash screen", "onboarding", "back button"]
+    },
+    {
+      "intent": "DATABASE",
+      "keywords": ["database", "mysql", "sqlite", "schema", "table", "tables", "persist", "credentials"]
+    },
+    {
+      "intent": "BACKEND",
+      "keywords": ["django", "python", "backend", "api", "rest api", "drf"]
+    },
+    {
+      "intent": "FRONTEND",
+      "keywords": ["react", "typescript", "tailwind", "vite", "frontend", "ui", "ux", "interface", "components"]
+    }
+  ]
+}

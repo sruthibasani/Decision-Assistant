@@ -1,0 +1,43 @@
+{
+  "project": {
+    "title": "Decision Assistant",
+    "description": "An AI-powered decision analysis platform designed to help users turn uncertainty into clarity. The platform helps evaluate multiple complex choices side-by-side using custom weighted criteria, pros/cons, risk assessments, financial analyses, and dynamic scenario modeling.",
+    "problem_statement": "Decision paralysis is a common hurdle when facing complex, multi-variable options (e.g., job changes, high-value purchases, business strategy). Relying on intuition alone often leads to sub-optimal outcomes and cognitive biases.",
+    "objectives": [
+      "Provide a structured, mathematical framework for objective decision-making.",
+      "Offer transparent, explainable recommendations using weighted averages normalized to a 100-point scale.",
+      "Incorporate multi-dimensional evaluation parameters, including quantitative scores, qualitative pros/cons, risk scoring (Probability * Impact), and detailed financial forecasting.",
+      "Support simulated scenario forecasting (What-If analysis) and context-aware conversational AI assistance."
+    ],
+    "features": [
+      "Step-by-Step Decision Creation Wizard (8 stages).",
+      "Dynamic criteria weighting with validation (total weight must equal 100%).",
+      "Interactive scoring matrix (1-10 range per criterion per option).",
+      "Qualitative Pros & Cons listing for each option.",
+      "Risk assessment with auto-calculated risk levels based on probability and impact.",
+      "Financial Analysis detailing initial, recurring, maintenance costs, and ROI calculation.",
+      "What-If Scenario Simulator for real-time priority modeling.",
+      "AI Assistant for contextual decision breakdown.",
+      "Analytics dashboard with decision categories, status ratios, and activity logs.",
+      "Responsive mobile viewport layout with bottom navigation bar, packaged via Capacitor for Android (APK/AAB)."
+    ],
+    "technology_stack": {
+      "frontend": "React + TypeScript + Vite + Tailwind CSS + Lucide React + Recharts",
+      "backend": "Python + Django + Django REST Framework (DRF)",
+      "database": "MySQL 8.0 with InnoDB transactions and utf8mb4 encoding",
+      "mobile": "Capacitor wrapper compiling the React production build to native Android projects (APK/AAB)",
+      "ai_provider": "Centralized Groq API provider configured in Django settings.py"
+    },
+    "system_architecture": "The system follows a decoupled client-server architecture. The mobile app (React + Capacitor) and web app communicate with the Django REST API backend via HTTPS. Authentication is handled using secure JSON Web Tokens (JWT) stored client-side. The backend uses Django models to persist user decisions, scores, and risks to a MySQL database, while utilizing Groq API services for contextual advice, preventing direct client exposure of LLM API keys.",
+    "workflow": [
+      "1. Details: Define title, description, category, importance, and deadline.",
+      "2. Options: Add 2 or more distinct alternatives with descriptions and base costs.",
+      "3. Criteria: Specify attributes to evaluate (e.g., Price, Performance) and assign weights totaling 100%.",
+      "4. Scores: Rate each option from 1 to 10 against every criterion.",
+      "5. Pros & Cons: Highlight qualitative strengths and weaknesses for each option.",
+      "6. Risk: Input potential risk probability (1-5) and impact (1-5) to compute a risk score.",
+      "7. Financial: Analyze initial costs, recurring monthly costs, expected savings, and maintenance.",
+      "8. Analysis & Recommendation: View the top-ranked recommendation, overall confidence, pros/cons tradeoffs, comparison matrices, and What-If scenario tools."
+    ]
+  }
+}

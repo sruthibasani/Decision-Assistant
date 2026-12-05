@@ -1,0 +1,133 @@
+{
+  "modules": {
+    "admin_module": {
+      "title": "Admin Module",
+      "description": "The Administration Panel is accessible only to authorized administrators (users with role = 'admin'). It provides a centralized hub to monitor the application status, manage accounts, and view audit trails.",
+      "features": [
+        "User Management: View registered users, roles, and status.",
+        "Decision Monitoring: Review total decisions compiled across the platform.",
+        "Template Management: Create, edit, and publish pre-defined templates (e.g., Job Change, Home Purchase).",
+        "System Analytics: View real-time platform statistics (active users, database health).",
+        "Activity Logs: Track audit logs of critical user actions (logs username, action, and timestamp)."
+      ]
+    },
+    "user_module": {
+      "title": "User Module",
+      "description": "The User Module governs self-service features for standard registered users, allowing them to manage their own profile, customize preferences, and review notifications.",
+      "features": [
+        "Profile Customization: Edit full name, email, and upload profile photo.",
+        "Security Settings: Change password or activate notification preferences.",
+        "Personalized Notifications: Alerts for saved decisions, completed analysis, and report generation.",
+        "Account Deletion: GDPR-compliant request to purge personal data and decisions."
+      ]
+    },
+    "authentication": {
+      "title": "Authentication & JWT",
+      "description": "Authentication is implemented using Django REST Framework and JSON Web Tokens (JWT) via SimpleJWT. It enforces secure access controls, ensuring users can only read/write their own data.",
+      "features": [
+        "Secure Register: Full name, Email, Password, and Confirm Password fields.",
+        "Token-Based Login: Email & Password verification returns Access and Refresh tokens.",
+        "Token Storage: Tokens are stored securely (e.g., localStorage or secure cookies) and injected into the Axios authorization headers.",
+        "Session Security: No plain-text passwords or secret keys are stored in the frontend; logout invalidates local tokens."
+      ]
+    },
+    "decision_creation": {
+      "title": "Decision Wizard & Creation",
+      "description": "The Decision Creation Wizard guides users through an 8-step structured process to ensure objective modeling. The wizard autosaves draft progress locally or as draft status on the server.",
+      "features": [
+        "Step-by-step progress indicator showing the active step.",
+        "Details: Input category, importance (Low/Medium/High), and target deadline.",
+        "Options: Add at least 2 options. Custom fields cover name, description, estimated cost, and notes.",
+        "Criteria: Define factors (e.g., Price, Portability) and allocate weights (must total 100%)."
+      ]
+    },
+    "weighted_scoring": {
+      "title": "Weighted Scoring & Calculation Engine",
+      "description": "The Recommendation Engine calculates scores using a normalized weighted-sum model. It takes criteria weights and raw scores to rank options dynamically.",
+      "features": [
+        "Scores matrix: Ratings range from 1 to 10 for each option against each criterion.",
+        "Formula: Weighted Score = Sum of (Score * Criterion Weight). Normalized to a 100-point scale.",
+        "Live Preview: Dynamic overall score shown before final submission.",
+        "Calculation breakdown explaining mathematical steps transparently."
+      ]
+    },
+    "pros_cons": {
+      "title": "Pros & Cons",
+      "description": "Enables qualitative analysis for each option, allowing users to list strengths and drawbacks that might not map directly to quantitative criteria.",
+      "features": [
+        "Pros: Positive benefits, advantages, or advantages.",
+        "Cons: Negative trade-offs, drawbacks, or weaknesses.",
+        "Card-based interface grouping pros and cons clearly for comparison."
+      ]
+    },
+    "risk_assessment": {
+      "title": "Risk Assessment & Mitigation",
+      "description": "Allows evaluating potential threats associated with each decision option. Encourages users to proactively plan risk response.",
+      "features": [
+        "Risk Categories: Financial, Technical, Career, Personal, Long-Term, and Opportunity risks.",
+        "Formula: Risk Score = Probability (1-5) * Impact (1-5), ranging from 1 to 25.",
+        "Risk Levels: Very Low (1-4), Low (5-8), Medium (9-12), High (13-19), Very High (20-25).",
+        "Mitigation Description: Text input for detailing preventative actions."
+      ]
+    },
+    "financial_analysis": {
+      "title": "Financial Analysis & ROI",
+      "description": "Computes detailed costs for financial categories, ensuring users understand long-term investment details.",
+      "features": [
+        "Fields: Initial cost, Monthly cost, Annual cost, Expected Savings, Expected Income, and Maintenance.",
+        "Output Metrics: Total Cost, Annual Outflow, ROI (Return on Investment), and Break-even timeline.",
+        "Visibility: Automatically hidden or deactivated for non-financial decisions."
+      ]
+    },
+    "recommendation_engine": {
+      "title": "Recommendation Engine & Analysis",
+      "description": "Compiles all structural inputs (weighted scores, risks, financials) to present the final analysis dashboard.",
+      "features": [
+        "🏆 Top Choice: The highest-scoring option is recommended.",
+        "Confidence Index: High/Medium/Low confidence strings based on score margin above the runner-up.",
+        "Trade-offs & Key Drivers: Summarizes why the top option won and its primary disadvantages."
+      ]
+    },
+    "what_if_analysis": {
+      "title": "What-If Scenario Simulator",
+      "description": "A major dynamic feature enabling users to adjust weights or scores in real-time to simulate alternative scenarios without mutating database records.",
+      "features": [
+        "Sliders: Real-time range adjustments for criteria weights.",
+        "Instant Recalculation: Dynamic recommendation ranking updates immediately.",
+        "Visual feedback showing whether the Recommended Option remains the same or changes."
+      ]
+    },
+    "ai_assistant": {
+      "title": "AI Assistant / Chatbot",
+      "description": "The Decision Assistant AI is a focused assistant integrated across the platform (web & mobile). It provides general documentation answers or analyzes the user's active decision.",
+      "features": [
+        "Project Knowledge Search: Intent classification matches queries to specific module contexts.",
+        "Decision Context: Authenticated users can query active decision data (criteria, scores, risks).",
+        "Groq Integration: Safe backend service communicating with Groq API, keeping credentials secure.",
+        "Floating Panel: Responsive widget adapting to desktop (drawer) and mobile (bottom-sheet/full-screen)."
+      ]
+    },
+    "mobile_application": {
+      "title": "Mobile Application & Capacitor",
+      "description": "The mobile app compiles the same React + TypeScript codebase into a native Android container using Capacitor, ensuring one codebase powers both web and app.",
+      "features": [
+        "Capacitor config: Packaged under com.decisionassistant.app with production build directory syncing.",
+        "Mobile Layout: Replaces desktop sidebars with bottom navigation (Home, Decisions, Create, Insights, Me).",
+        "Splash Screen: Branding layout showing 'Decision Assistant' briefly on startup.",
+        "Onboarding: 3-screen walkthrough explaining structure, stored locally to run only once.",
+        "Back button handler: Respects Android back gestures (warns on unsaved forms, asks to exit on Home)."
+      ]
+    },
+    "database": {
+      "title": "Database Schema",
+      "description": "The backend persists data using MySQL in production (and SQLite fallback in local development). It models users, decisions, criteria, scores, pros/cons, risks, financials, recommendations, templates, and logs.",
+      "features": [
+        "Decision table: links user, title, category, status, importance, and deadline.",
+        "DecisionOption table: stores names, descriptions, estimated cost, and notes.",
+        "Criterion table: maps decisions to custom criteria name and weight percentage.",
+        "OptionScore table: stores numeric score (1-10) mapping option and criterion uniquely.",
+        "ProCon / RiskAssessment / FinancialData tables hold respective qualitative/quantitative metrics."
+      ]
+    }
+  }
+}

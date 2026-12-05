@@ -1,0 +1,82 @@
+========================================================================
+                      PROJECT ABSTRACT & MODULES
+========================================================================
+PROJECT TITLE: Decision Assistant
+STATEMENT: People often experience decision paralysis and struggle to 
+           objectively evaluate major life, financial, and career choices.
+
+------------------------------------------------------------------------
+1. PROJECT ABSTRACT
+------------------------------------------------------------------------
+The "Decision Assistant" is a cross-platform (Web & Android) application 
+designed to mitigate decision paralysis by providing a structured, 
+mathematical, and objective framework to evaluate complex personal and 
+professional choices (e.g., career moves, major purchases, investments, 
+or lifestyle changes). 
+
+Built on a decoupled modern architecture utilizing a React/TypeScript 
+Capacitor-hybrid frontend and a Python/Django REST Framework backend, the 
+system guides users through an intuitive evaluation workflow. It enables 
+users to define decisions, register options, establish custom weighted 
+parameters, map qualitative pros/cons, and conduct probability-based risk 
+assessments. 
+
+The application calculates a consolidated suitability score (0-100) for 
+each alternative using a weighted scoring algorithm. Real-time 
+synchronization is achieved via dynamic base API routing, complemented by 
+an automatic offline local storage fallback mechanism that ensures seamless 
+functionality even when network connectivity is lost.
+
+------------------------------------------------------------------------
+2. SYSTEM MODULES
+------------------------------------------------------------------------
+
+MODULE 1: AUTHENTICATION & ACCESS CONTROL
+- Handles user sign-in, account creation, credentials validation, and 
+  session token persistence.
+- Implements a resilient offline authentication fallback to localStorage 
+  if the Django backend is unreachable.
+
+MODULE 2: DECISION CREATION WIZARD
+- A multi-step structured setup wizard for defining choice details, 
+  custom categories, timelines, options, and criteria.
+- Assigns importance percentage weights to criteria to configure the 
+  weighted evaluation model.
+
+MODULE 3: PROS & CONS EVALUATION
+- Allows users to list, categorize, and weigh qualitative advantages 
+  (pros) and drawbacks (cons) for each option side-by-side.
+
+MODULE 4: STRATEGIC RISK ASSESSMENT
+- An assessment matrix that computes risk scores using a Probability 
+  times Impact formula (1 to 25 scale).
+- Allows users to log mitigation strategies for high-scoring technical 
+  or financial risks.
+
+MODULE 5: DATA-BACKED RECOMMENDATION ENGINE
+- Performs the scoring calculation across all criteria weights, risk 
+  discounts, and pros/cons values.
+- Renders detailed trade-off justifications and confidence ratings.
+
+MODULE 6: WHAT-IF SCENARIO SIMULATOR
+- Features interactive range sliders allowing users to dynamically adjust 
+  criteria weights.
+- Recalculates scores on-the-fly and visualizes the shifting winner 
+  outcomes in a Recharts bar chart.
+
+MODULE 7: DECISION COMPARISON MATRIX
+- A matrix display module where users can check multiple decisions to 
+  compare categories, scores, and options side-by-side.
+
+MODULE 8: ANALYTICAL REPORTS & INSIGHTS
+- Generates dynamic data visualizations and dashboards tracking completion 
+  rates, category counts, and overall scores.
+
+MODULE 9: AI CONTEXTUAL CHATBOT ASSISTANT
+- A floating chat helper window powered by natural language understanding 
+  to answer decision theory queries, explain tradeoffs, and guide users.
+
+MODULE 10: ADMINISTRATIVE MANAGEMENT
+- A dashboard for administrators to audit users, manage templates, view 
+  real-time system activity logs, and trigger SQL database backups.
+========================================================================
