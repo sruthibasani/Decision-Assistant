@@ -24,3 +24,4 @@ build/
 .vscode/
 Thumbs.db
 backend/venv/
+*.mp4
