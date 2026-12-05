@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Decision Assistant
 
 **Decision Assistant** is an intelligent decision analysis and recommendation platform built using **Python, Django REST Framework, React, TypeScript, and Tailwind CSS**. 
@@ -166,7 +166,7 @@ To change the AI model across the entire application (Chat, Recommendations, Dec
 4. Restart the backend server (`python manage.py runserver`).
 
 > **Zero Hardcoding**: Individual services, views, routers, and frontend components never hard-code the model name. All components consume `settings.AI_MODEL` / `settings.AI_CONFIG["model"]`.
-=======
-# Decision-Assistant
-My major project
->>>>>>> bb64e9917583ed1faef61bdec7dbecb97a2e93cb
+
+
+
+
